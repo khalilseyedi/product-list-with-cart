@@ -1,0 +1,400 @@
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    :root {
+        --red: #C73A0F;
+        --green: #24816A;
+
+        --rose-50: #FCF8F6;
+        --rose-100: #F4EAE7;
+        --rose-300: #CAAFA7;
+        --rose-400: #AD8985;
+        --rose-500: #87635B;
+        --rose-900: #260F08;
+    }
+    @font-face {
+        font-family: 'Red Hat Text';
+        src:  url('./assets/fonts/RedHatText-VariableFont_wght.ttf') format('truetype');
+        font-weight: 400 700;
+        font-style: normal;
+    }
+    body{
+        font-family: 'Red Hat Text', sans-serif;
+        font-size: 16px;
+        background-color: var(--rose-100);
+    }
+    .container-site{
+        width: 90%;
+        margin: 0 auto;
+        padding: 80px 0;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        column-gap: 20px;
+        position: relative;
+    }
+    h2{
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: var(--rose-900);
+    }
+    section{
+        max-width: 800px;
+        width: 100%;
+    }
+    .products-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 25px;
+    }
+    .img-container{
+        position: relative;
+    }
+    .img-container img{
+        width: 100%;
+        display: block;
+        border-radius: 10px;
+    }
+    .img-container img.selected {
+        border: 2px solid var(--red);
+    }
+    .add-to-cart{
+        font-family: 'Red Hat Text', sans-serif;
+        font-weight: 700;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -22px;
+        padding: 5px 20px;
+        width: 70%;
+        min-height: 44px;
+        border: 2px solid var(--rose-300);
+        border-radius: 50px;
+        background-color: #fff;
+        color: #000;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+    .quantity-control {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -22px;
+        width: 70%;
+        min-height: 44px;
+        padding: 5px 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--red);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        font-family: "Red Hat Text", sans-serif;
+        font-weight: 700;
+    }
+    .quantity-control button {
+        width: 20px;
+        height: 20px;
+        border-radius: 10px;
+        border: 2px solid var(--rose-50);
+        background-color: var(--red);
+        color: var(--rose-100);
+        cursor: pointer;
+        font-size: 14px;
+    }
+    .quantity-control button:hover {
+        background-color: var(--rose-100);
+        color: var(--red);
+    }
+    .add-to-cart:hover{
+        color: var(--red);
+        border-color: var(--red);
+    }
+    .dessertName {
+        margin: 40px 0 5px 0;
+        color: var(--rose-500);
+        font-weight: 400;
+    }
+    .title {
+        color: var(--rose-900);
+    }
+    .price {
+        color: var(--red);
+        font-weight: 700;
+        font-size: 18px;
+        margin-top: 5px;
+    }
+    .container-empty-cart{
+        max-width: 350px;
+        width: 100%;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .group-count{
+        display: flex;
+        gap: 5px;
+        margin-bottom: 20px;
+    }
+    .group-count p, .group-count span{
+        color: var(--red);
+        font-weight: 700;
+        font-size: 20px;
+    }
+    .group-svg{
+        text-align: center;
+    }
+    .group-svg p{
+        color: var(--rose-400);
+        font-weight: 700;
+    }
+    .container-details-cart {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--rose-100);
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        padding: 10px 0;
+    }
+    #cartItems{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+    .container-details-cart:last-child {
+        border-bottom: none;
+    }
+    .details-cart{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex: 1;
+    }
+    .group-desc-dessert {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+
+    }
+    .details-cart .title-dessert{
+        color: var(--rose-900);
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+    .details-cart .price{
+        color: var(--rose-400);
+        font-weight: 400;
+        font-size: 14px;
+    }
+    .details-cart .total-price{
+        color: var(--rose-500);
+        font-weight: 700;
+        font-size: 14px;
+    }
+    .details-cart .count{
+        font-size: 14px;
+        margin-right: 8px;
+        color: var(--red);
+        font-weight: 700;
+    }
+    .delete-item{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 1px solid var(--rose-300);
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+        margin-left: auto;
+    }
+    .delete-item:hover {
+        border-color: var(--rose-900);
+    }
+
+    .delete-item:hover svg path {
+        fill: var(--rose-900);
+    }
+    .group-order-total{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px 0;
+    }
+    .order-total .order-totalPrice{
+        color: var(--rose-500);
+    }
+    .group-order-total .totalPrice{
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--rose-900);
+    }
+    .carbon-neutral{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        padding: 15px 20px;
+        background-color: var(--rose-50);
+        border-radius: 8px;
+    }
+    .btn-order .btn{
+        padding: 15px 25px;
+        background-color: var(--red);
+        color: var(--rose-100);
+        font-family: "Red Hat Text", sans-serif;
+        border: none;
+        border-radius: 50px;
+        max-width: 350px;
+        width: 100%;
+        margin-top: 20px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    .btn-order .btn:hover{
+        background-color: var(--rose-900);
+    }
+    .order-modal{
+        border: none;
+        max-width: 350px;
+        width: 100%;
+        padding: 20px;
+        border-radius: 10px;
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        transform: none;
+    }
+    .order-modal::backdrop{
+        background-color: rgba(0,0,0,0.5);
+    }
+    .container-order-modal{
+        background-color: var(--rose-50);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 20px;
+    }
+    .modal-item{
+        max-width: 300px;
+        border-radius: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--rose-100);
+        padding: 10px 0;
+    }
+    .modal-item .modal-item-total{
+        font-size: 10px;
+        color: var(--rose-900);
+        font-weight: 700;
+    }
+    .order-details h3{
+        font-size: 12px;
+    }
+    .order-modal p {
+        font-size: 10px;
+        color: var(--rose-400);
+    }
+    .modal-item-details{
+        display: flex;
+        justify-content: left;
+        align-items: center;
+        gap: 10px;
+    }
+    .img-order img{
+        max-width: 30px;
+        width: 100%;
+        border-radius: 5px;
+    }
+    .order-total-modal{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+    }
+    .order-total-modal .order-totalPrice-modal{
+        color: var(--rose-900);
+    }
+    .order-total-modal .totalPrice-modal{
+        font-size: 16px;
+        color: var(--rose-900);
+        font-weight: 900;
+    }
+    .order-modal .btn-new-order{
+        max-width: 300px;
+        width: 100%;
+        padding: 10px 20px;
+        border-radius: 50px;
+        color: var(--rose-50);
+        background-color: var(--red);
+        border: none;
+        font-family: "Red Hat Text", sans-serif;
+        cursor: pointer;
+        font-size: 12px;
+        outline: none;
+        margin-top: 20px;
+    }
+    footer{
+        padding-bottom: 10px;
+    }
+    .attribution {
+        font-size: 0.6875rem;
+        text-align: center;
+    }
+
+    .attribution a {
+        color: hsl(228, 45%, 44%);
+    }
+
+/*media query */
+
+@media (max-width: 600px) {
+    h2 {
+        font-size: 45px;
+    }
+    .products-container {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+    .container-site {
+        width: 90%;
+        margin: 0 auto;
+        padding: 80px 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        column-gap: 20px;
+        position: relative;
+    }
+    .add-to-cart {
+        width: 50%;
+    }
+    .quantity-control{
+        width: 50%;
+    }
+    aside{
+        margin-top: 40px;
+    }
+    .order-modal {
+        max-width: 400px;
+    }
+    dialog svg {
+        margin: 10px 0;
+    }
+   .order-modal .btn-new-order {
+       max-width: 400px;
+       width: 100%;
+   }
+}
+
