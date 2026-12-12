@@ -397,4 +397,9 @@
        width: 100%;
    }
 }
+    @media screen and (orientation: landscape) and (min-width: 700px) {
+        .products-container {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
 
